@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.10'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'microservice-saga'
+version = '0.0.1-SNAPSHOT'
+description = 'order-service'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Web (Fixes 'starter-webmvc' error)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. JPA (Database interaction)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 3. Kafka (Fixes 'starter-kafka' error - correct artifact is spring-kafka)
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // 4. H2 Database (Fixes 'h2console' error)
+    runtimeOnly 'com.h2database:h2'
+
+    // 5. Lombok (Boilerplate reduction)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 6. Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
